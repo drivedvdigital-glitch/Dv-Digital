@@ -345,7 +345,8 @@ button.es-submit-form-button,button.es-form-submit-btn,button.es-submit-btn,#es-
       <h2>Pide la tuya hoy</h2>
     </div>
     <div class="offer-card reveal">
-      <div class="oph"><img src="https://cdn.shopify.com/s/files/1/0604/3985/5190/files/mochila-viaje-09-oferta.jpg?v=1796668783" alt="La mochila tal como llega en la caja" width="1600" height="1000" loading="lazy" sizes="(min-width: 800px) 756px, calc(100vw - 44px)"></div>
+      <!-- FOTO DE LA OFERTA: cambia con el color elegido (data-photo de cada color, 1586×992) -->
+      <div class="oph"><img id="lp-mochila-viaje-foto" src="https://cdn.shopify.com/s/files/1/0604/3985/5190/files/mochila-negra.webp?v=1796671306" alt="Mochila de viaje color negro" width="1586" height="992" loading="lazy" sizes="(min-width: 800px) 756px, calc(100vw - 44px)"></div>
       <div class="offer-body">
         <h3>Qué recibes</h3>
         <ul class="kit">
@@ -358,9 +359,9 @@ button.es-submit-form-button,button.es-form-submit-btn,button.es-submit-btn,#es-
         <div class="colors" id="lp-mochila-viaje-color" role="radiogroup" aria-label="Color de la mochila">
           <div class="colors-t">Elige el color: <b id="lp-mochila-viaje-color-name">Negro</b></div>
           <div class="colors-grid">
-            <label class="copt sel"><input type="radio" name="lp-mochila-viaje-color" autocomplete="off" value="50703543599190" data-name="Negro" checked><span class="sw" style="background:#1C1C1E"></span><span class="cn">Negro</span><span class="so">AGOTADO</span></label>
-            <label class="copt"><input type="radio" name="lp-mochila-viaje-color" autocomplete="off" value="50703543664726" data-name="Rosado"><span class="sw" style="background:#E8A7B9"></span><span class="cn">Rosado</span><span class="so">AGOTADO</span></label>
-            <label class="copt"><input type="radio" name="lp-mochila-viaje-color" autocomplete="off" value="51407548285014" data-name="Lila"><span class="sw" style="background:#B7A1D8"></span><span class="cn">Lila</span><span class="so">AGOTADO</span></label>
+            <label class="copt sel"><input type="radio" name="lp-mochila-viaje-color" autocomplete="off" value="50703543599190" data-name="Negro" data-photo="https://cdn.shopify.com/s/files/1/0604/3985/5190/files/mochila-negra.webp?v=1796671306" checked><span class="sw" style="background:#1C1C1E"></span><span class="cn">Negro</span><span class="so">AGOTADO</span></label>
+            <label class="copt"><input type="radio" name="lp-mochila-viaje-color" autocomplete="off" value="50703543664726" data-name="Rosado" data-photo="https://cdn.shopify.com/s/files/1/0604/3985/5190/files/mochila-rosa.webp?v=1796671303"><span class="sw" style="background:#E8A7B9"></span><span class="cn">Rosado</span><span class="so">AGOTADO</span></label>
+            <label class="copt"><input type="radio" name="lp-mochila-viaje-color" autocomplete="off" value="51407548285014" data-name="Lila" data-photo="https://cdn.shopify.com/s/files/1/0604/3985/5190/files/mochila-lila.webp?v=1796671299"><span class="sw" style="background:#B7A1D8"></span><span class="cn">Lila</span><span class="so">AGOTADO</span></label>
             <label class="copt"><input type="radio" name="lp-mochila-viaje-color" autocomplete="off" value="50703543631958" data-name="Gris"><span class="sw" style="background:#9A9EA5"></span><span class="cn">Gris</span><span class="so">AGOTADO</span></label>
           </div>
         </div>
@@ -473,6 +474,30 @@ button.es-submit-form-button,button.es-form-submit-btn,button.es-submit-btn,#es-
     if(e.target && e.target.closest && e.target.closest('#lp-mochila-viaje .es-popup-button-overwrite')) formOpened=true;
   },true);
   var defaultColor=colorBox && colorBox.querySelector('input[checked]');
+  /* La foto de la oferta muestra la mochila del color elegido. Shopify sirve cada foto en el
+     ancho pedido (&width=), así el celular baja la versión chica, como con las demás fotos. */
+  var photo=document.getElementById('lp-mochila-viaje-foto');
+  function srcsetOf(url){
+    var j=url.indexOf('?')===-1?'?':'&';
+    return [400,600,800,1200].map(function(w){ return url+j+'width='+w+' '+w+'w'; }).join(', ')+', '+url+' 1586w';
+  }
+  function showPhoto(r){
+    var url=r && r.getAttribute('data-photo');
+    if(!photo || !url || photo.getAttribute('data-shown')===url) return;
+    photo.setAttribute('data-shown',url);
+    photo.srcset=srcsetOf(url);
+    photo.src=url;
+    photo.alt='Mochila de viaje color '+(r.getAttribute('data-name')||'').toLowerCase();
+  }
+  /* The other colors' photos load in the background once the visitor reaches the offer, so the swap is instant. */
+  if(photo && 'IntersectionObserver' in window){
+    var warm=new IntersectionObserver(function(es){
+      if(!es[0].isIntersecting) return;
+      warm.disconnect();
+      colorBox.querySelectorAll('input[data-photo]').forEach(function(r){ var im=new Image(); im.sizes=photo.sizes; im.srcset=srcsetOf(r.getAttribute('data-photo')); });
+    },{rootMargin:'400px'});
+    warm.observe(photo);
+  }
   function pick(r){
     if(!r || r.disabled) return;
     var previous=variantInput.value;
@@ -485,6 +510,7 @@ button.es-submit-form-button,button.es-form-submit-btn,button.es-submit-btn,#es-
     r.checked=true;
     variantInput.value=r.value;
     if(colorName) colorName.textContent=r.getAttribute('data-name')||'';
+    showPhoto(r);
     colorBox.querySelectorAll('.copt').forEach(function(l){ l.classList.toggle('sel', l.contains(r)); });
   }
   /* Color de entrada: el del link del anuncio (?variant=) si está disponible, si no el marcado, si no el primero con stock. */
