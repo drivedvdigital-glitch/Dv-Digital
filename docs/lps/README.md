@@ -5,6 +5,10 @@ primeira dobra, seções que convertem, texto, imagens e regras técnicas). Serv
 Claude ou colado no início do pedido em qualquer gerador. `PROMPT_GERADOR_LP.md` é a versão
 anterior, só com as regras técnicas.
 
+**LP nova a partir de um modelo:** `base/lp-base.html` é a LP genérica com todos os tamanhos
+aprovados (primeira dobra, fotos, botões, seções), e `base/PROMPT_BASE.md` é o texto para colar
+junto no gerador, dizendo o que manter e o que trocar.
+
 HTML de landing pages já otimizadas para colar no bloco de HTML do editor. O compilador faz o
 resto na publicação (srcset, preload da primeira imagem, lazy nas outras).
 
