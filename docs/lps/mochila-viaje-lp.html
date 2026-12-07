@@ -23,6 +23,7 @@ button.es-submit-form-button,button.es-form-submit-btn,button.es-submit-btn,#es-
   font-family:var(--sans);color:var(--ink);background:var(--bg)!important;
 }
 #lp-mochila-viaje *{box-sizing:border-box}
+#lp-mochila-viaje [hidden]{display:none!important}
 #lp-mochila-viaje img{display:block!important;max-width:100%!important;height:auto;margin:0!important;border:0!important}
 #lp-mochila-viaje h1,#lp-mochila-viaje h2,#lp-mochila-viaje h3{font-family:var(--display)!important;margin:0!important;color:var(--ink)!important;line-height:1.02!important;letter-spacing:-.01em;text-transform:uppercase}
 #lp-mochila-viaje p{margin:0;color:var(--ink-2);line-height:1.6;text-align:left}
@@ -149,7 +150,7 @@ button.es-submit-form-button,button.es-form-submit-btn,button.es-submit-btn,#es-
 #lp-mochila-viaje .review blockquote{margin:0;padding:0;border:0}
 #lp-mochila-viaje .review blockquote p{font-size:15px;line-height:1.55}
 #lp-mochila-viaje .review figcaption{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2)}
-#lp-mochila-viaje .review .av{flex:0 0 44px;width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--bg2)}
+#lp-mochila-viaje .review .av{flex:0 0 44px;width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--bg2);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:19px;color:var(--accent)}
 #lp-mochila-viaje .review .av img{width:100%!important;height:100%!important;object-fit:cover}
 #lp-mochila-viaje .review figcaption strong{display:block;font-size:15px;color:var(--ink)}
 #lp-mochila-viaje .guar{background:linear-gradient(160deg,var(--brand2),var(--bg2));padding:clamp(40px,6vw,70px) 0;text-align:center}
@@ -380,6 +381,39 @@ button.es-submit-form-button,button.es-form-submit-btn,button.es-submit-btn,#es-
           <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Revisas el total antes de confirmar</span>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+<!-- OPINIONES: la sección está escondida (atributo "hidden") hasta que tenga opiniones REALES.
+     Para mostrarla: cambia los textos entre [corchetes] por lo que escribió cada cliente (WhatsApp,
+     comentario, mensaje del pedido), pon la inicial del nombre en el círculo y BORRA la palabra hidden.
+     Con foto del cliente (con su permiso): cambia <span class="av">[I]</span> por
+     <span class="av"><img src="LINK" width="400" height="400" alt="" loading="lazy" sizes="44px"></span>. -->
+<section class="sec" id="lp-mochila-viaje-resenas" hidden>
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Opiniones</span>
+      <h2>Lo que dicen nuestros clientes</h2>
+    </div>
+    <div class="reviews">
+      <figure class="review reveal">
+        <span class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+        <h3>[Título corto de la opinión 1]</h3>
+        <blockquote><p>[Texto real del cliente 1: qué pasaba antes, qué cambió con la mochila, un detalle concreto.]</p></blockquote>
+        <figcaption><span class="av">[I]</span><span><strong>[Nombre Apellido]</strong>[Ciudad]</span></figcaption>
+      </figure>
+      <figure class="review reveal">
+        <span class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+        <h3>[Título corto de la opinión 2]</h3>
+        <blockquote><p>[Texto real del cliente 2: qué pasaba antes, qué cambió con la mochila, un detalle concreto.]</p></blockquote>
+        <figcaption><span class="av">[I]</span><span><strong>[Nombre Apellido]</strong>[Ciudad]</span></figcaption>
+      </figure>
+      <figure class="review reveal">
+        <span class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+        <h3>[Título corto de la opinión 3]</h3>
+        <blockquote><p>[Texto real del cliente 3: qué pasaba antes, qué cambió con la mochila, un detalle concreto.]</p></blockquote>
+        <figcaption><span class="av">[I]</span><span><strong>[Nombre Apellido]</strong>[Ciudad]</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>

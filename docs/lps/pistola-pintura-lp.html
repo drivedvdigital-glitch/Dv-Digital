@@ -1,0 +1,531 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;600&display=optional" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;600&display=optional"></noscript>
+<div id="lp-pistola-pulverizadora" style="background:#22170E;color:#F3F6FC">
+<style>
+:root{--cor-principal-lp:#EA6300}
+:root,html,body,#es-popup-container,.es-popup-wrapper{--es-primary-color:var(--cor-principal-lp,#EA6300)!important;--es-color:var(--cor-principal-lp,#EA6300)!important;--primary-color:var(--cor-principal-lp,#EA6300)!important}
+button.es-submit-form-button,button.es-form-submit-btn,button.es-submit-btn,#es-popup-container button[type="submit"],button.es-accept-offer,#es-popup-button{background-color:var(--cor-principal-lp,#EA6300)!important;background:var(--cor-principal-lp,#EA6300)!important;border-color:var(--cor-principal-lp,#EA6300)!important;color:#fff!important}
+.es-offer-modal button:nth-of-type(2),.es-discount-modal button:nth-of-type(2){background-color:#f1f3f5!important;border:1px solid #ced4da!important;color:#6c757d!important;opacity:.85!important}
+.es-button-title{color:#fff!important}
+.es-sticky.es-sticky-bottom{display:none!important}
+@font-face{font-family:"lp-pistola-pulverizadora-t1";src:local("Roboto Condensed Bold"),local("RobotoCondensed-Bold");font-weight:700 900;size-adjust:85%}
+@font-face{font-family:"lp-pistola-pulverizadora-t2";src:local("Roboto Bold"),local("Roboto-Bold");font-weight:700 900;size-adjust:75%}
+@font-face{font-family:"lp-pistola-pulverizadora-t3";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:700 900;size-adjust:68%}
+#lp-pistola-pulverizadora{
+  --bg:#22170E;--bg2:#302015;--card:#39281B;--ink:#F3F6FC;--ink-2:#DAC7B9;--muted:#A58B78;
+  --brand:#FF710A;--brand2:#B74D00;--accent:#FFA666;--ok:#3BD16F;--bad:#FF8A7A;--line:#553C2A;--star:#FFC83D;
+  --btn-ink:#10131A;
+  --display:"Barlow Condensed","lp-pistola-pulverizadora-t1","lp-pistola-pulverizadora-t2","lp-pistola-pulverizadora-t3","Roboto Condensed","sans-serif-condensed","Arial Narrow",system-ui,-apple-system,sans-serif;
+  --sans:"DM Sans",system-ui,-apple-system,sans-serif;
+  --r:10px;--r-lg:18px;--ease:cubic-bezier(.16,1,.3,1);
+  font-family:var(--sans);color:var(--ink);background:var(--bg)!important;
+}
+#lp-pistola-pulverizadora *{box-sizing:border-box}
+#lp-pistola-pulverizadora [hidden]{display:none!important}
+#lp-pistola-pulverizadora img{display:block!important;max-width:100%!important;height:auto;margin:0!important;border:0!important}
+#lp-pistola-pulverizadora h1,#lp-pistola-pulverizadora h2,#lp-pistola-pulverizadora h3{font-family:var(--display)!important;margin:0!important;color:var(--ink)!important;line-height:1.02!important;letter-spacing:-.01em;text-transform:uppercase}
+#lp-pistola-pulverizadora p{margin:0;color:var(--ink-2);line-height:1.6;text-align:left}
+#lp-pistola-pulverizadora .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+#lp-pistola-pulverizadora .hl{color:var(--accent)}
+#lp-pistola-pulverizadora .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--display)!important;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--btn-ink)!important;background:linear-gradient(160deg,var(--brand),var(--brand2));border:0;border-radius:var(--r);cursor:pointer;min-height:56px;padding:15px 26px;font-size:21px;width:100%;text-decoration:none!important;box-shadow:0 6px 26px rgba(0,0,0,.28);-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;transition:transform .12s,filter .12s}
+#lp-pistola-pulverizadora .btn:hover{filter:brightness(1.08)}
+#lp-pistola-pulverizadora .btn:active{transform:scale(.96);filter:brightness(.92)}
+#lp-pistola-pulverizadora .hero{padding:8px 0 24px;background:var(--bg)!important;text-align:center}
+#lp-pistola-pulverizadora .hero-copy{display:flex;flex-direction:column;align-items:center;max-width:620px;margin:0 auto}
+#lp-pistola-pulverizadora .hero-rating{display:inline-flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:100px;padding:4px 12px;margin-bottom:6px}
+#lp-pistola-pulverizadora .hero-rating .st{color:var(--star);font-size:14px;letter-spacing:1px}
+#lp-pistola-pulverizadora .hero-rating .rn{font-family:var(--display);font-weight:800;font-size:15px;color:var(--ink)}
+#lp-pistola-pulverizadora .hero-rating .rc{color:var(--ink-2);font-size:12px}
+#lp-pistola-pulverizadora .hero h1{font-size:clamp(24px,calc((100vw - 40px) / 10),50px)!important;line-height:1!important;text-align:center!important}
+#lp-pistola-pulverizadora .hero-sub{font-size:clamp(14px,3.8vw,17px);line-height:1.35;margin-top:6px;max-width:40ch;text-align:center!important}
+#lp-pistola-pulverizadora .hero-media{margin:10px auto;width:min(100%,480px)}
+#lp-pistola-pulverizadora .hero-media .photo{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:1/1;background:var(--bg2);border:1px solid var(--line)}
+#lp-pistola-pulverizadora .hero-media .photo img{width:100%!important;height:100%!important;object-fit:cover}
+@media (min-width:820px){#lp-pistola-pulverizadora .hero-media{width:min(100%,480px,38vh);width:min(100%,480px,38svh)}}
+#lp-pistola-pulverizadora .price-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+#lp-pistola-pulverizadora .price-row .now{font-family:var(--display);font-weight:800;font-size:clamp(38px,10vw,54px);color:var(--accent);line-height:1}
+#lp-pistola-pulverizadora .price-row .was{color:var(--muted);text-decoration:line-through;font-size:15px}
+#lp-pistola-pulverizadora .price-row .off{background:var(--ok);color:#04210F;font-family:var(--display);font-weight:800;font-size:13px;padding:4px 10px;border-radius:6px}
+#lp-pistola-pulverizadora .hero-save{font-size:13px;color:var(--accent);font-weight:600;margin-bottom:8px;text-align:center!important}
+#lp-pistola-pulverizadora .hero .btn{min-height:52px;padding:11px 22px;font-size:19px;max-width:480px}
+#lp-pistola-pulverizadora .hero-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:10px;font-size:12px;color:var(--ink-2);font-weight:600}
+#lp-pistola-pulverizadora .hero-trust span{display:flex;align-items:center;gap:5px}
+#lp-pistola-pulverizadora .marquee{overflow:hidden;background:linear-gradient(90deg,var(--brand2),var(--brand),var(--brand2));padding:10px 0}
+#lp-pistola-pulverizadora .marquee-track{display:flex;width:max-content;animation:lp-pistola-pulverizadora-scroll 28s linear infinite}
+#lp-pistola-pulverizadora .marquee-track span{white-space:nowrap;font-family:var(--display);font-weight:800;font-size:17px;color:var(--btn-ink);letter-spacing:.06em;text-transform:uppercase;padding:0 22px}
+#lp-pistola-pulverizadora .marquee-track span::after{content:"·";margin-left:22px;opacity:.55}
+@keyframes lp-pistola-pulverizadora-scroll{to{transform:translateX(-50%)}}
+#lp-pistola-pulverizadora .sec{padding:clamp(44px,6vw,80px) 0;background:var(--bg)}
+#lp-pistola-pulverizadora .sec:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 700px}
+#lp-pistola-pulverizadora .sec.alt{background:var(--bg2)}
+#lp-pistola-pulverizadora .head{text-align:center;margin:0 auto 30px;max-width:640px}
+#lp-pistola-pulverizadora .head h2{font-size:clamp(30px,7vw,46px)!important}
+#lp-pistola-pulverizadora .head p{text-align:center;margin-top:10px;font-size:16px}
+#lp-pistola-pulverizadora .eyebrow{display:block;font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:15px;color:var(--accent);margin-bottom:8px}
+#lp-pistola-pulverizadora .pain-grid{display:grid;gap:26px;align-items:center}
+@media (min-width:860px){#lp-pistola-pulverizadora .pain-grid{grid-template-columns:1fr 1fr;column-gap:46px}}
+#lp-pistola-pulverizadora .pain-photo{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3;background:var(--card);border:1px solid var(--line)}
+#lp-pistola-pulverizadora .pain-photo img{width:100%!important;height:100%!important;object-fit:cover}
+#lp-pistola-pulverizadora .pain-grid h2{font-size:clamp(30px,7vw,44px)!important}
+#lp-pistola-pulverizadora .pain-list{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:12px}
+#lp-pistola-pulverizadora .pain-list li{display:flex;align-items:flex-start;gap:12px;font-size:16px;color:var(--ink-2);line-height:1.5}
+#lp-pistola-pulverizadora .pain-list li svg{flex-shrink:0;margin-top:2px}
+#lp-pistola-pulverizadora .pain-turn{margin-top:18px;background:rgba(255,255,255,.05);border-left:4px solid var(--brand);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;font-size:16px;color:var(--ink)!important;font-weight:600}
+#lp-pistola-pulverizadora .steps{display:grid;gap:16px}
+@media (min-width:760px){#lp-pistola-pulverizadora .steps{grid-template-columns:repeat(3,1fr)}}
+#lp-pistola-pulverizadora .step{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 18px 22px}
+#lp-pistola-pulverizadora .step .ph{aspect-ratio:1/1;border-radius:var(--r);overflow:hidden;background:var(--card);margin-bottom:14px}
+#lp-pistola-pulverizadora .step .ph img{width:100%!important;height:100%!important;object-fit:cover}
+#lp-pistola-pulverizadora .step .num{font-family:var(--display);font-weight:800;font-size:40px;line-height:1;color:var(--brand);display:block;margin-bottom:6px}
+#lp-pistola-pulverizadora .step h3{font-size:24px!important;margin-bottom:6px!important}
+#lp-pistola-pulverizadora .step p{font-size:15px}
+#lp-pistola-pulverizadora .feats{display:grid;gap:14px}
+@media (min-width:560px){#lp-pistola-pulverizadora .feats{grid-template-columns:1fr 1fr}}
+@media (min-width:880px){#lp-pistola-pulverizadora .feats{grid-template-columns:repeat(3,1fr)}}
+#lp-pistola-pulverizadora .feat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 18px;display:flex;flex-direction:column;gap:8px}
+#lp-pistola-pulverizadora .feat .ic{width:46px;height:46px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+#lp-pistola-pulverizadora .feat h3{font-size:23px!important}
+#lp-pistola-pulverizadora .feat p{font-size:15px;line-height:1.5}
+#lp-pistola-pulverizadora .uses{display:grid;gap:16px}
+@media (min-width:860px){#lp-pistola-pulverizadora .uses{grid-template-columns:repeat(3,1fr)}}
+#lp-pistola-pulverizadora .use{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+#lp-pistola-pulverizadora .use .ph{aspect-ratio:4/3;background:var(--bg2)}
+#lp-pistola-pulverizadora .use .ph img{width:100%!important;height:100%!important;object-fit:cover}
+#lp-pistola-pulverizadora .use .bd{padding:16px 18px 20px}
+#lp-pistola-pulverizadora .use h3{font-size:24px!important;margin-bottom:6px!important}
+#lp-pistola-pulverizadora .use p{font-size:15px}
+#lp-pistola-pulverizadora .yesno{display:grid;gap:16px;max-width:860px;margin:0 auto}
+@media (min-width:680px){#lp-pistola-pulverizadora .yesno{grid-template-columns:1fr 1fr}}
+#lp-pistola-pulverizadora .yn{border-radius:var(--r-lg);border:1px solid var(--line);background:var(--card);overflow:hidden}
+#lp-pistola-pulverizadora .yn-t{display:flex;align-items:center;gap:10px;padding:13px 18px;font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:.04em;text-transform:uppercase;color:#04210F;background:var(--ok)}
+#lp-pistola-pulverizadora .yn.no .yn-t{background:var(--bad);color:#2A0904}
+#lp-pistola-pulverizadora .yn ul{list-style:none;margin:0;padding:6px 18px}
+#lp-pistola-pulverizadora .yn li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2);line-height:1.45}
+#lp-pistola-pulverizadora .yn li:last-child{border-bottom:0}
+#lp-pistola-pulverizadora .yn li svg{flex-shrink:0;margin-top:1px}
+#lp-pistola-pulverizadora .yn li b{color:var(--ink)}
+#lp-pistola-pulverizadora .statement{text-align:center;padding:clamp(52px,7vw,90px) 0;background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#lp-pistola-pulverizadora .statement h2{font-size:clamp(32px,7.5vw,52px)!important;max-width:18ch;margin:0 auto!important}
+#lp-pistola-pulverizadora .statement p{text-align:center;max-width:44ch;margin:14px auto 22px;font-size:16px}
+#lp-pistola-pulverizadora .statement .btn{max-width:420px}
+#lp-pistola-pulverizadora .offer-card{background:var(--card);border:2px solid var(--brand);border-radius:var(--r-lg);overflow:hidden;max-width:760px;margin:0 auto}
+#lp-pistola-pulverizadora .offer-card .oph{aspect-ratio:16/10;background:var(--bg2)}
+#lp-pistola-pulverizadora .offer-card .oph img{width:100%!important;height:100%!important;object-fit:cover}
+#lp-pistola-pulverizadora .offer-body{padding:clamp(20px,4vw,34px)}
+#lp-pistola-pulverizadora .offer-body h3{font-size:28px!important;margin-bottom:12px!important}
+#lp-pistola-pulverizadora .kit{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-direction:column;gap:10px}
+#lp-pistola-pulverizadora .kit li{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:var(--ink-2)}
+#lp-pistola-pulverizadora .kit li b{color:var(--ink)}
+#lp-pistola-pulverizadora .kit li svg{flex-shrink:0;margin-top:2px}
+#lp-pistola-pulverizadora .offer-price{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+#lp-pistola-pulverizadora .offer-price .now{font-family:var(--display);font-weight:800;font-size:clamp(40px,9vw,54px);color:var(--accent);line-height:1}
+#lp-pistola-pulverizadora .offer-price .was{color:var(--muted);text-decoration:line-through;font-size:17px}
+#lp-pistola-pulverizadora .offer-price .off{background:var(--ok);color:#04210F;font-family:var(--display);font-weight:800;font-size:15px;padding:5px 11px;border-radius:6px}
+#lp-pistola-pulverizadora .offer-save{display:inline-block;color:var(--accent);font-weight:600;font-size:15px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:8px;padding:7px 14px;margin-bottom:18px}
+#lp-pistola-pulverizadora .seals{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:14px;font-size:14px;color:var(--ink-2);font-weight:600}
+#lp-pistola-pulverizadora .seals span{display:flex;align-items:center;gap:6px}
+#lp-pistola-pulverizadora .reviews{display:grid;gap:16px}
+@media (min-width:800px){#lp-pistola-pulverizadora .reviews{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#lp-pistola-pulverizadora .review{margin:0;display:flex;flex-direction:column;gap:12px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg)}
+#lp-pistola-pulverizadora .review .stars{color:var(--star);font-size:17px;letter-spacing:.12em;line-height:1}
+#lp-pistola-pulverizadora .review h3{font-size:23px!important}
+#lp-pistola-pulverizadora .review blockquote{margin:0;padding:0;border:0}
+#lp-pistola-pulverizadora .review blockquote p{font-size:15px;line-height:1.55}
+#lp-pistola-pulverizadora .review figcaption{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2)}
+#lp-pistola-pulverizadora .review .av{flex:0 0 44px;width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--bg2);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:19px;color:var(--accent)}
+#lp-pistola-pulverizadora .review .av img{width:100%!important;height:100%!important;object-fit:cover}
+#lp-pistola-pulverizadora .review figcaption strong{display:block;font-size:15px;color:var(--ink)}
+#lp-pistola-pulverizadora .guar{background:linear-gradient(160deg,var(--brand2),var(--bg2));padding:clamp(40px,6vw,70px) 0;text-align:center}
+#lp-pistola-pulverizadora .guar .in{max-width:600px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:16px}
+#lp-pistola-pulverizadora .guar .ic{width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}
+#lp-pistola-pulverizadora .guar h2{font-size:clamp(28px,6.5vw,42px)!important;text-align:center}
+#lp-pistola-pulverizadora .guar p{text-align:center;color:var(--ink);opacity:.9;font-size:16px}
+#lp-pistola-pulverizadora .guar .btn{max-width:400px}
+#lp-pistola-pulverizadora .faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+#lp-pistola-pulverizadora details.faq{border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden}
+#lp-pistola-pulverizadora details.faq summary{font-family:var(--display);font-weight:700;font-size:20px;padding:16px 18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--ink);min-height:56px;line-height:1.25}
+#lp-pistola-pulverizadora details.faq summary::-webkit-details-marker{display:none}
+#lp-pistola-pulverizadora details.faq summary::after{content:"+";font-size:1.5em;color:var(--accent);flex-shrink:0;transition:transform .25s;line-height:1}
+#lp-pistola-pulverizadora details.faq[open] summary::after{transform:rotate(45deg)}
+#lp-pistola-pulverizadora details.faq .faq-body{padding:0 18px 16px;font-size:15px;color:var(--ink-2);line-height:1.6}
+#lp-pistola-pulverizadora .final{text-align:center}
+#lp-pistola-pulverizadora .final .box{max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,4vw,34px)}
+#lp-pistola-pulverizadora .final h2{font-size:clamp(30px,7vw,44px)!important}
+#lp-pistola-pulverizadora .final .line{font-family:var(--display);font-weight:800;font-size:26px;color:var(--accent);margin:12px 0 4px;text-transform:uppercase}
+#lp-pistola-pulverizadora .final p{text-align:center}
+#lp-pistola-pulverizadora .final .btn{margin-top:18px;font-size:clamp(16px,4.6vw,21px);padding:14px 16px}
+#lp-pistola-pulverizadora .legal{padding:22px 0 110px;background:var(--bg)}
+#lp-pistola-pulverizadora .legal p{font-size:12px;color:var(--muted);text-align:center;max-width:70ch;margin:0 auto;line-height:1.55}
+#lp-pistola-pulverizadora .sticky{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:rgba(6,10,22,.94);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s var(--ease);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+#lp-pistola-pulverizadora .sticky.show{transform:translateY(0)}
+#lp-pistola-pulverizadora .sticky .in{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:14px;justify-content:space-between}
+#lp-pistola-pulverizadora .sticky .sp{display:flex;flex-direction:column;gap:2px}
+#lp-pistola-pulverizadora .sticky .n{font-family:var(--display);font-weight:800;font-size:26px;color:var(--accent);line-height:1}
+#lp-pistola-pulverizadora .sticky .w{color:var(--muted);text-decoration:line-through;font-size:13px}
+#lp-pistola-pulverizadora .sticky .btn{width:auto;min-height:48px;padding:11px 20px;font-size:18px;flex-shrink:0}
+#lp-pistola-pulverizadora.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+#lp-pistola-pulverizadora.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#lp-pistola-pulverizadora *{animation:none!important;transition:none!important}#lp-pistola-pulverizadora.js .reveal{opacity:1!important;transform:none!important}}
+</style>
+
+<section class="hero" id="lp-pistola-pulverizadora-hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Pinta 8X más rápido<br><span class="hl">con pulverizador parejo</span></h1>
+      <p class="hero-sub">Renueva paredes, puertas y muebles en menos tiempo, sin marcas de brocha.</p>
+      <div class="hero-media">
+        <div class="photo">
+          <img src="https://cdn.shopify.com/s/files/1/0604/3985/5190/files/pistola-pulverizadora-01-primeira-dobra.jpg?v=1796661438" alt="Pistola pulverizadora de pintura" width="1080" height="1080" sizes="(min-width: 820px) min(480px, 38vh), min(calc(100vw - 40px), 480px)">
+        </div>
+      </div>
+      <div class="price-row">
+        <span class="now js-price-now">$199.900</span>
+        <span class="was js-price-was">$399.900</span>
+        <span class="off js-off">50% OFF</span>
+      </div>
+      <p class="hero-save js-save">Ahorras $200.000 hoy</p>
+      <a href="javascript:void(0)" class="btn es-popup-button-overwrite"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>Pedir el mío ahora</a>
+      <div class="hero-trust">
+        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Pago contra entrega</span>
+        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Envío gratis</span>
+        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Compra segura</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Pinta 8X más rápido</span>
+    <span>Pago contra entrega</span>
+    <span>Envío gratis</span>
+    <span>Ahorra tiempo y esfuerzo</span>
+    <span>Acabado uniforme</span>
+    <span>Pinta 8X más rápido</span>
+    <span>Pago contra entrega</span>
+    <span>Envío gratis</span>
+    <span>Ahorra tiempo y esfuerzo</span>
+    <span>Acabado uniforme</span>
+  </div>
+</div>
+<section class="sec" id="lp-pistola-pulverizadora-dolor">
+  <div class="wrap">
+    <div class="pain-grid">
+      <div class="pain-photo reveal">
+        <img src="https://cdn.shopify.com/s/files/1/0604/3985/5190/files/pistola-pulverizadora-02-dor.jpg?v=1796657878" alt="Persona cansada pintando con brocha" width="1200" height="900" loading="lazy" sizes="(min-width: 1040px) 477px, (min-width: 860px) calc(50vw - 43px), calc(100vw - 40px)">
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">¿Te pasa esto?</span>
+        <h2>Pintar con brocha te quita horas y energía</h2>
+        <ul class="pain-list">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--bad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>Pasas horas aplicando pintura pared por pared</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--bad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>Terminas con el brazo cansado y marcas desiguales</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--bad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>La pintura gotea y ensucia todo a tu alrededor</li>
+        </ul>
+        <p class="pain-turn">Con <b>la pistola pulverizadora</b>, cubres toda la superficie en minutos, sin esfuerzo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec alt">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Cómo se usa</span>
+      <h2>Listo en 3 pasos</h2>
+      <p>Sin complicaciones, sin herramientas extra.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="ph"><img src="https://cdn.shopify.com/s/files/1/0604/3985/5190/files/pistola-pulverizadora-03-passo-1.jpg?v=1796657928" alt="Manos llenando el tanque de pintura" width="800" height="800" loading="lazy" sizes="(min-width: 1040px) 285px, (min-width: 760px) calc((100vw - 72px) / 3 - 38px), calc(100vw - 78px)"></div>
+        <span class="num">01</span><h3>Llena el tanque</h3><p>Agrega la pintura directamente al depósito de la pistola.</p>
+      </div>
+      <div class="step reveal">
+        <div class="ph"><img src="https://cdn.shopify.com/s/files/1/0604/3985/5190/files/pistola-pulverizadora-04-passo-2.jpg?v=1796657981" alt="Manos ajustando la boquilla" width="800" height="800" loading="lazy" sizes="(min-width: 1040px) 285px, (min-width: 760px) calc((100vw - 72px) / 3 - 38px), calc(100vw - 78px)"></div>
+        <span class="num">02</span><h3>Ajusta la boquilla</h3><p>Regula el flujo según la superficie que vas a pintar.</p>
+      </div>
+      <div class="step reveal">
+        <div class="ph"><img src="https://cdn.shopify.com/s/files/1/0604/3985/5190/files/pistola-pulverizadora-05-passo-3.jpg?v=1796658038" alt="Pared con acabado parejo" width="800" height="800" loading="lazy" sizes="(min-width: 1040px) 285px, (min-width: 760px) calc((100vw - 72px) / 3 - 38px), calc(100vw - 78px)"></div>
+        <span class="num">03</span><h3>Pulveriza parejo</h3><p>Cubre paredes, puertas o muebles con un acabado uniforme.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Lo que hace</span>
+      <h2>Seis razones concretas</h2>
+    </div>
+    <div class="feats">
+      <div class="feat reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div><h3>8X más rápido</h3><p>Cubre superficies grandes en una fracción del tiempo.</p></div>
+      <div class="feat reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div><h3>Fácil de usar</h3><p>Sin experiencia previa ni herramientas complicadas.</p></div>
+      <div class="feat reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg></div><h3>Pulverización uniforme</h3><p>Evita marcas de brocha y gotas de pintura.</p></div>
+      <div class="feat reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="6" width="18" height="12" rx="2" ry="2"></rect><line x1="23" y1="13" x2="23" y2="11"></line></svg></div><h3>Motor potente</h3><p>Suficiente fuerza para pintura espesa y superficies grandes.</p></div>
+      <div class="feat reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg></div><h3>Lista para usar</h3><p>Llega lista, solo agrega tu pintura y empieza.</p></div>
+      <div class="feat reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></div><h3>Para toda la casa</h3><p>Paredes, puertas, muebles y rejas en un solo equipo.</p></div>
+    </div>
+  </div>
+</section>
+<section class="sec alt">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">En tu día a día</span>
+      <h2>Dónde lo vas a usar</h2>
+    </div>
+    <div class="uses">
+      <div class="use reveal">
+        <div class="ph"><img src="https://cdn.shopify.com/s/files/1/0604/3985/5190/files/pistola-pulverizadora-06-dia-a-dia-1.jpg?v=1796661626" alt="Pintando una pared grande" width="1200" height="900" loading="lazy" sizes="(min-width: 1040px) 322px, (min-width: 860px) calc((100vw - 72px) / 3), calc(100vw - 42px)"></div>
+        <div class="bd"><h3>¿Sirve para paredes grandes?</h3><p>Cubre habitaciones completas sin recargar a cada rato.</p></div>
+      </div>
+      <div class="use reveal">
+        <div class="ph"><img src="https://cdn.shopify.com/s/files/1/0604/3985/5190/files/pistola-pulverizadora-07-dia-a-dia-2_d682e93d-4004-4482-a071-5c67a75f6c48.jpg?v=1796661870" alt="Pintando una puerta de madera" width="1200" height="900" loading="lazy" sizes="(min-width: 1040px) 322px, (min-width: 860px) calc((100vw - 72px) / 3), calc(100vw - 42px)"></div>
+        <div class="bd"><h3>¿Funciona en muebles y puertas?</h3><p>Pulveriza superficies pequeñas con el mismo acabado parejo.</p></div>
+      </div>
+      <div class="use reveal">
+        <div class="ph"><img src="https://cdn.shopify.com/s/files/1/0604/3985/5190/files/pistola-pulverizadora-08-dia-a-dia-3_c387fade-0229-4802-8845-82ce05285e9c.jpg?v=1796661949" alt="Pintando una reja exterior" width="1200" height="900" loading="lazy" sizes="(min-width: 1040px) 322px, (min-width: 860px) calc((100vw - 72px) / 3), calc(100vw - 42px)"></div>
+        <div class="bd"><h3>¿Necesito experiencia?</h3><p>Ajustas la boquilla y pulverizas, sin curva de aprendizaje.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Sin sorpresas</span>
+      <h2>Lo que hace y lo que no</h2>
+    </div>
+    <div class="yesno reveal">
+      <div class="yn">
+        <div class="yn-t">Sí hace</div>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span><b>Pulveriza pintura</b> de forma uniforme en paredes, puertas y muebles.</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span><b>Ahorra tiempo</b> frente a pintar con brocha o rodillo.</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span><b>Fácil de limpiar</b> después de cada uso.</span></li>
+        </ul>
+      </div>
+      <div class="yn no">
+        <div class="yn-t">No hace</div>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--bad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg><span><b>No mezcla pintura</b>: debes diluirla según las instrucciones del fabricante.</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--bad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg><span><b>No reemplaza protección</b>: usa guantes y cubre el área de trabajo.</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--bad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg><span><b>No es para superficies muy pequeñas</b> como detalles finos.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="statement">
+  <div class="wrap">
+    <h2 class="reveal">Pinta toda la casa <span class="hl">sin cansarte el brazo.</span></h2>
+    <p class="reveal">La pistola hace el trabajo pesado por ti.</p>
+    <a href="javascript:void(0)" class="btn es-popup-button-overwrite">Quiero el mío</a>
+  </div>
+</section>
+<section class="sec alt" id="lp-pistola-pulverizadora-oferta">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Oferta · Pago contra entrega</span>
+      <h2>Pide la tuya hoy</h2>
+    </div>
+    <div class="offer-card reveal">
+      <div class="oph"><img src="https://cdn.shopify.com/s/files/1/0604/3985/5190/files/pistola-pulverizadora-09-oferta.jpg?v=1796658218" alt="Pistola pulverizadora completa" width="1600" height="1000" loading="lazy" sizes="(min-width: 800px) 756px, calc(100vw - 44px)"></div>
+      <div class="offer-body">
+        <h3>Qué recibes</h3>
+        <ul class="kit">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span><b>1 pistola pulverizadora</b> eléctrica</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span><b>Envío gratis</b> hasta tu puerta</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span><b>Pagas al recibir</b>, en efectivo</span></li>
+        </ul>
+        <div class="offer-price">
+          <span class="now js-price-now">$199.900</span>
+          <span class="was js-price-was">$399.900</span>
+          <span class="off js-off">50% OFF</span>
+        </div>
+        <div class="offer-save js-save">Ahorras $200.000 hoy</div>
+        <a href="javascript:void(0)" class="btn es-popup-button-overwrite"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>Pedir y pagar al recibir</a>
+        <div class="seals">
+          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Pago contra entrega</span>
+          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Envío gratis</span>
+          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Revisas el total antes de confirmar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- OPINIONES: la sección está escondida (atributo "hidden") hasta que tenga opiniones REALES.
+     Para mostrarla: cambia los textos entre [corchetes] por lo que escribió cada cliente (WhatsApp,
+     comentario, mensaje del pedido), pon la inicial del nombre en el círculo y BORRA la palabra hidden.
+     Con foto del cliente (con su permiso): cambia <span class="av">[I]</span> por
+     <span class="av"><img src="LINK" width="400" height="400" alt="" loading="lazy" sizes="44px"></span>. -->
+<section class="sec" id="lp-pistola-pulverizadora-resenas" hidden>
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Opiniones</span>
+      <h2>Lo que dicen nuestros clientes</h2>
+    </div>
+    <div class="reviews">
+      <figure class="review reveal">
+        <span class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+        <h3>[Título corto de la opinión 1]</h3>
+        <blockquote><p>[Texto real del cliente 1: qué pasaba antes, qué cambió con la pistola, un detalle concreto.]</p></blockquote>
+        <figcaption><span class="av">[I]</span><span><strong>[Nombre Apellido]</strong>[Ciudad]</span></figcaption>
+      </figure>
+      <figure class="review reveal">
+        <span class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+        <h3>[Título corto de la opinión 2]</h3>
+        <blockquote><p>[Texto real del cliente 2: qué pasaba antes, qué cambió con la pistola, un detalle concreto.]</p></blockquote>
+        <figcaption><span class="av">[I]</span><span><strong>[Nombre Apellido]</strong>[Ciudad]</span></figcaption>
+      </figure>
+      <figure class="review reveal">
+        <span class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+        <h3>[Título corto de la opinión 3]</h3>
+        <blockquote><p>[Texto real del cliente 3: qué pasaba antes, qué cambió con la pistola, un detalle concreto.]</p></blockquote>
+        <figcaption><span class="av">[I]</span><span><strong>[Nombre Apellido]</strong>[Ciudad]</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<section class="guar">
+  <div class="wrap">
+    <div class="in reveal">
+      <div class="ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg></div>
+      <h2>Pagas cuando el producto llega a tu puerta</h2>
+      <p>Completas tus datos, revisas el total y pagas al recibir.</p>
+      <a href="javascript:void(0)" class="btn es-popup-button-overwrite">Pedir ahora, pago al recibir</a>
+    </div>
+  </div>
+</section>
+<section class="sec alt">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Antes de pedir</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq"><summary>¿Cómo se usa la pistola pulverizadora?</summary><div class="faq-body">Llenas el tanque con pintura, ajustas la boquilla y pulverizas sobre la superficie.</div></details>
+      <details class="faq"><summary>¿Sirve para cualquier tipo de pintura?</summary><div class="faq-body">Funciona mejor con pintura diluida según las indicaciones del fabricante.</div></details>
+      <details class="faq"><summary>¿Necesito experiencia para usarla?</summary><div class="faq-body">No, el proceso es simple y no requiere herramientas adicionales.</div></details>
+      <details class="faq"><summary>¿Qué incluye el paquete?</summary><div class="faq-body">Incluye la pistola pulverizadora eléctrica.</div></details>
+      <details class="faq"><summary>¿Cómo pago mi pedido?</summary><div class="faq-body">Pagas en efectivo cuando el producto llega a tu puerta.</div></details>
+      <details class="faq"><summary>¿Hacen envíos a toda Colombia?</summary><div class="faq-body">Sí, el envío es gratis hasta tu dirección.</div></details>
+      <details class="faq"><summary>¿Es difícil de limpiar después de usarla?</summary><div class="faq-body">No, se limpia fácilmente al terminar de pintar.</div></details>
+    </div>
+  </div>
+</section>
+<section class="sec final">
+  <div class="wrap">
+    <div class="box reveal">
+      <h2>Pide la tuya hoy</h2>
+      <div class="line">1 pistola pulverizadora · <span class="js-price-now">$199.900</span></div>
+      <p>Envío gratis · Pago contra entrega</p>
+      <a href="javascript:void(0)" class="btn es-popup-button-overwrite">Pedir el mío y pagar al recibir</a>
+    </div>
+  </div>
+</section>
+<div class="legal">
+  <div class="wrap">
+    <p>Usa la pistola en espacios ventilados y protege el área de trabajo. Los resultados pueden variar según el tipo de pintura y superficie.</p>
+  </div>
+</div>
+<div class="sticky" id="lp-pistola-pulverizadora-sticky">
+  <div class="in">
+    <div class="sp">
+      <span class="n js-price-now">$199.900</span>
+      <span class="w js-price-was">$399.900</span>
+    </div>
+    <a href="javascript:void(0)" class="btn es-popup-button-overwrite">Pedir ahora</a>
+  </div>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('lp-pistola-pulverizadora');
+  if(!root) return;
+  root.className+=' js';
+
+  /* PREÇOS E NOTA: troque aqui E no HTML acima (os dois iguais). Valor vazio "" esconde o item. */
+  var LP_CONFIG={
+    priceNow:"$199.900",
+    priceWas:"$399.900",
+    off:"50% OFF",
+    save:"Ahorras $200.000 hoy",
+    rating:"",
+    ratingCount:""
+  };
+  function lpApply(){
+    var m={'js-price-now':LP_CONFIG.priceNow,'js-price-was':LP_CONFIG.priceWas,'js-off':LP_CONFIG.off,'js-save':LP_CONFIG.save,'js-rating':LP_CONFIG.rating,'js-rating-count':LP_CONFIG.ratingCount};
+    Object.keys(m).forEach(function(k){
+      root.querySelectorAll('.'+k).forEach(function(el){
+        if(m[k]===''){el.style.display='none';}else{el.textContent=m[k];}
+      });
+    });
+  }
+  lpApply();
+
+  /* Barra fixa: aparece quando o botão da primeira dobra sai da tela (1 leitura por quadro) */
+  var sticky=document.getElementById('lp-pistola-pulverizadora-sticky');
+  var heroBtn=root.querySelector('#lp-pistola-pulverizadora-hero .btn');
+  var ticking=false;
+  function onScroll(){
+    ticking=false;
+    var past=heroBtn?heroBtn.getBoundingClientRect().bottom<0:window.scrollY>480;
+    sticky.classList.toggle('show',past);
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(onScroll);} },{passive:true});
+  requestAnimationFrame(function(){requestAnimationFrame(onScroll);});
+
+  /* Animação de entrada das seções */
+  var revels=root.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && revels.length>0){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);} });
+    },{threshold:.07});
+    revels.forEach(function(el){io.observe(el);});
+  } else {
+    revels.forEach(function(el){el.classList.add('in');});
+  }
+
+  /* Botões de compra: o EasySell só liga os botões que existem quando ele carrega.
+     Se o clique não abriu o formulário, a LP abre pelo próprio EasySell. */
+  function formOpen(){ var m=document.getElementById('easysell-modal'); return !!m && getComputedStyle(m).display!=='none'; }
+  root.addEventListener('click',function(e){
+    var btn=e.target && e.target.closest && e.target.closest('.es-popup-button-overwrite');
+    if(!btn) return;
+    e.preventDefault();
+    setTimeout(function(){
+      if(formOpen()) return;
+      if(typeof window.openTysloForm==='function'){ window.openTysloForm(); return; }
+      var own=document.querySelector('#es-popup-button,.es-sticky,.es-popup-button');
+      if(own && !root.contains(own)) own.click();
+    },300);
+  });
+
+  /* Cor dos botões do formulário do EasySell (no máximo 1 vez por quadro) */
+  var COR=getComputedStyle(document.documentElement).getPropertyValue('--cor-principal-lp').trim()||'#EA6300';
+  function fixEasySellColors(){
+    var btns=document.querySelectorAll('button,input[type="submit"]');
+    for(var i=0;i<btns.length;i++){
+      var el=btns[i];
+      var txt=el.textContent?el.textContent.toUpperCase():'';
+      if(txt.indexOf('CONFIRMA')!==-1||txt.indexOf('COMPLETAR')!==-1||el.classList.contains('es-submit-form-button')){
+        el.style.setProperty('background-color',COR,'important');
+        el.style.setProperty('background',COR,'important');
+        el.style.setProperty('border-color',COR,'important');
+        el.style.setProperty('color','#ffffff','important');
+      } else if(txt.indexOf('NO QUIERO')!==-1){
+        el.style.setProperty('background-color','#f1f3f5','important');
+        el.style.setProperty('border','1px solid #ced4da','important');
+        el.style.setProperty('color','#6c757d','important');
+      }
+    }
+  }
+  var pending=false;
+  function queueFix(){ if(pending) return; pending=true; requestAnimationFrame(function(){ pending=false; fixEasySellColors(); }); }
+  if('MutationObserver' in window){
+    new MutationObserver(function(muts){
+      for(var i=0;i<muts.length;i++){ if(muts[i].addedNodes.length>0){queueFix();break;} }
+    }).observe(document.body,{childList:true,subtree:true});
+  }
+})();
+</script>
+</div>
