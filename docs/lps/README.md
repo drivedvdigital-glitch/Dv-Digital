@@ -22,6 +22,7 @@ resto na publicação (srcset, preload da primeira imagem, lazy nas outras).
 | `titangrip-lp.html` | TitanGrip (barra con ventosas) | 28/10/2026 — formato padrão; o botão da oferta leva 1/2/4 unidades ao EasySell |
 | `guirnalda-lp.html` | Guirnalda LED 1.000 · 50 m (Cálido / Multicolor / Blanco) | 13/11/2026 — cor esgotada na loja aparece como AGOTADO sozinha; a cor escolhida nas fotos da oferta vai para o EasySell (`ES_VARIANT_SELECTOR_OVERRIDE`) com o id da variante do produto onde a página está (pelo nome da cor — serve no teste A/B); padrão Cálido; todos os botões abrem o formulário |
 | `extensor-wifi-lp.html` | Extensor Wi-Fi (`snevy.store/products/extensor-wifi`) | 11/11/2026 — formato padrão, fotos e avatares no lugar; todo botão confere se o formulário do EasySell abriu e, se não, abre pelo `window.openTysloForm` |
+| `mochila-viaje-lp.html` | Mochila de viaje (`ofertasscolomb.store/products/maleta-viaje`) | 07/12/2026 — feita da LP base; cor (Negro / Rosado / Lila / Gris) escolhida na oferta vai ao EasySell; `?variant=` do anúncio já marca a cor; esgotada pelo estoque ou pelo "(AGOTADO)" no nome |
 
 Como usar: abrir o arquivo no GitHub → botão **Raw** → selecionar tudo (Ctrl+A) → copiar → no
 editor, selecionar o bloco de HTML → apagar o conteúdo → colar → Publicar.
