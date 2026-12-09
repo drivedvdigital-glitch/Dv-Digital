@@ -5,7 +5,16 @@
 # area de transferencia - na tela aparece so o tamanho e os 4 ultimos
 # caracteres, porque o que aparece na tela acaba num print.
 
-#Requires -RunAsAdministrator
+# Precisa de administrador (reinicia a tarefa do app e grava em C:\dvfly).
+# Em vez de "#Requires -RunAsAdministrator", que so recusa e manda o operador
+# abrir outra janela, o script pede a elevacao sozinho: a janela nova (UAC)
+# roda o mesmo arquivo e fica aberta no fim (-NoExit) para a resposta ser lida.
+$principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
+if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+    Write-Host '  Pedindo permissao de administrador (clique Sim na janela do Windows)...' -ForegroundColor Cyan
+    Start-Process powershell.exe -Verb RunAs -ArgumentList @('-NoExit', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSCommandPath`"")
+    return
+}
 
 $ErrorActionPreference = 'Stop'
 $Raiz = 'C:\dvfly'
