@@ -22,6 +22,11 @@ export default [
   // porque é justamente o token que está falhando quando alguém pergunta.
   route('api/chave', 'routes/api.chave.tsx'),
   route('api/products', 'routes/api.products.tsx'),
+  // API de integração (docs/API.md): um script cria e publica páginas sem
+  // abrir o editor. Protegida pela chave DVFLY_API_KEY, não pelo token da
+  // Shopify — quem chama é um programa, sem sessão no admin. Sem chave = 404.
+  route('api/v1', 'routes/api.v1.tsx'),
+  route('api/v1/paginas', 'routes/api.v1.paginas.tsx'),
   route('preview/:id', 'routes/preview.$id.tsx'),
   // Session-token bounce and Shopify webhooks (see auth.server.ts / webhooks.$topic.tsx).
   route('bounce', 'routes/bounce.tsx'),

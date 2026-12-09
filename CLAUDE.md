@@ -29,6 +29,7 @@ Construtor visual de páginas para Shopify (app privado, lojas próprias). O Pag
 | `PUBLICAR-DVFLY.cmd` / `PUBLICAR-DVFLY-VM.cmd` | publica uma versão nova no servidor (Vercel / VM). O que está no ar só muda aqui |
 | `PUBLICAR-APPS-SHOPIFY.cmd` (Windows, duplo clique) | `shopify app deploy` dos 3 apps em sequência (escopos e webhooks na Shopify); resumo por app no fim |
 | `npm run gerar-chave` | gera a `DVFLY_TOKEN_KEY` (criptografa o acesso das lojas no banco) |
+| `npm run gerar-chave-api` | gera a `DVFLY_API_KEY` da API de integração (na VM: `deploy\windows\chave-api.ps1`) |
 | `npm run migrar-dados` | copia o banco local (SQLite) para o Postgres do servidor |
 | `npm run fix:duplicados` | remove `node_modules` órfão (React duplicado) |
 
@@ -58,7 +59,11 @@ Configuração: toda variável de ambiente é lida em `app/app/lib/config.server
   redireciona, `/api/chave`, que existe **porque** o token está falhando e por isso é
   guardada pela senha de acesso, e `/ab/hit`, a contagem de cliques que o navegador do
   VISITANTE manda da vitrine — só soma 1 num teste no ar, com limite por IP, e responde 204
-  vazio para tudo); a loja se instala sozinha ao abrir o app (`installStore`). `DVFLY_AUTH=off` só
+  vazio para tudo, e `/api/v1/*`, a **API de integração** (`docs/API.md`), que um script chama sem
+  sessão no admin: guardada pela `DVFLY_API_KEY` (≥ 32 caracteres; sem chave = 404), freio de
+  chave errada por IP e 60 pedidos/min. Ela cria a página copiando um modelo, põe o HTML no bloco
+  pedido, mostra só o rodapé pedido (achado pelo NOME do bloco), vincula o produto e publica
+  pelo MESMO `publishSaved` do botão Publicar (`page-publish.server.ts`) — upsert por nome+loja); a loja se instala sozinha ao abrir o app (`installStore`). `DVFLY_AUTH=off` só
   em dev. Loaders nunca devolvem token/segredo de loja ao cliente.
   **Senha de acesso** (`DVFLY_ACCESS_KEY`, `access.server.ts`): loja instalada mas não
   liberada para em `/liberar` — a trava mora DENTRO do `requireShop`, que é a única porta por

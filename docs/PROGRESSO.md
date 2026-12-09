@@ -3416,6 +3416,47 @@ Tropeço achado no teste: renomear três blocos em sequência virava UM passo do
 histórico junta mudanças a menos de 600 ms (feito para a digitação). Renomear agora é sempre um
 passo próprio. Dirigido no editor real: 12/12.
 
+### API de integração: criar e publicar páginas por script (09/12)
+
+Pedido: o `lp_auto.py` do Miguel gera o HTML da LP, sobe a capa e já sabe o produto, mas publica
+**dirigindo o navegador** (duplicar "template", colar no 2º bloco, esconder um rodapé, vincular,
+publicar). Ele queria trocar esse passo por uma chamada.
+
+Entregue `POST /api/v1/paginas` (`docs/API.md`) com `{template, nome, html | html_url, rodape,
+produto, publicar}` → `{id, url, …}`, mais `GET /api/v1` (testa a chave, lista as lojas) e
+`GET /api/v1/paginas` (consulta). Cliente Python só com biblioteca padrão em
+`docs/api/dvfly_api.py`; `deploy/windows/chave-api.ps1` liga a API na VM.
+
+Decisões:
+- **A publicação é a do botão.** A parte "publicar" saiu inteira da rota do editor para
+  `page-publish.server.ts` (`publishSaved`), sem mudar uma linha da lógica, e as duas portas
+  chamam a mesma função. Uma segunda cópia ia divergir — o Teste A | B, a retirada do outro tipo e
+  os tetos da Shopify moram ali.
+- **Upsert por nome + loja, refeito do modelo a cada vez**: mandar de novo é seguro (mesma página,
+  mesmo id), e o resultado só depende do pedido. O custo, dito na doc: edição à mão naquela
+  página é substituída pela próxima chamada com o mesmo nome.
+- **Rodapé pelo NOME do bloco** (a função de renomear de 17/11), nunca adivinhado pelo conteúdo.
+  O pedido mostra um, esconde os outros (olho), e a resposta repete o que fez.
+- **Campo desconhecido é erro.** Um `rodapé` com acento ignorado em silêncio viraria uma página
+  errada que um cliente encontra.
+- **`html_url` em vez de webhook**: o servidor busca o HTML (https, endereço público conferido a
+  cada redirecionamento, 1 MB, 15 s). Um webhook "produto criado" chegaria antes de a LP existir.
+- **Ambiente de teste = `simular: true`**: confere loja, modelo, bloco, rodapé, produto e tamanho
+  e devolve o plano sem gravar. Não há servidor de staging.
+- Produto por ID numérico, gid, handle ou título exato (`findProduct`); título repetido é
+  recusado com a lista, nunca escolhido. Produto já em outra página: 409, ou
+  `substituir_vinculo: true`.
+
+Verificado: 14 testes das regras puras + 3 do `findProduct`; servidor de verdade com uma Shopify
+falsa no `fetch` (o tema falso do pacote): criar e publicar, repetir (mesmo id, 200), trocar o
+rodapé (o arquivo de seção no tema tem o topo, a LP nova e **só** o rodapé saúde), rascunho de
+página normal, produto em outra página (409 → substituído), produto/modelo inexistentes, nome
+igual ao modelo, rodapé errado (lista os que existem), `html_url` para `localhost` (recusado) e
+para um site público (baixado), freio (a 11ª chave errada do mesmo IP é 429), e o cliente Python
+contra o mesmo servidor. O botão **Publicar do editor** dirigido no Playwright depois da mudança:
+"Publicado em 1 loja(s)". **Não testado contra uma loja real** — isso fica para a primeira
+chamada do Miguel, com `simular: true` antes.
+
 ### 🔴 Dívida técnica aberta, antes de qualquer loja de produção
 
 Detalhada com desenho em `docs/CONFIGURACAO_E_MECANISMOS.md` §5:

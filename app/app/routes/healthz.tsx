@@ -1,6 +1,7 @@
 import type { LoaderFunctionArgs } from 'react-router';
 
 import { lockEnabled, unlockedCount } from '../lib/access.server.ts';
+import { apiEnabled, apiKeyProblem } from '../lib/api-auth.server.ts';
 import { COMPILER_VERSION } from '../lib/compiler.server.ts';
 import { config } from '../lib/config.server.ts';
 import { db } from '../lib/db.server.ts';
@@ -49,6 +50,9 @@ export async function loader(_: LoaderFunctionArgs) {
     // itself never appears here, in any shape.
     senhaDeAcesso: lockEnabled(),
     lojasLiberadas: unlocked,
+    // Integration API (/api/v1): on only with a long enough DVFLY_API_KEY.
+    apiDeIntegracao: apiEnabled(),
+    ...(apiKeyProblem() ? { apiProblema: apiKeyProblem() } : {}),
     ms: Date.now() - started,
   };
 

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import type { ShopifyClient } from '../src/client.ts';
-import { swapProductHandles } from '../src/products.ts';
+import { findProduct, swapProductHandles } from '../src/products.ts';
 
 /** A store with products by id → handle; handles unique, like Shopify's. */
 function fakeStore(initial: Record<string, string>, failOn?: (id: string, handle: string, n: number) => boolean) {
@@ -57,5 +57,44 @@ describe('swapProductHandles', () => {
       /Nada foi trocado/,
     );
     assert.equal(writes.length, 0);
+  });
+});
+
+describe('findProduct', () => {
+  const node = (id: string, handle: string, title: string) => ({ id: `gid://shopify/Product/${id}`, handle, title, templateSuffix: null, featuredMedia: null });
+  const catalog = [node('1', 'maleta-viaje', 'Mochila de viaje'), node('2', 'pistola-pintura', 'Pistola'), node('3', 'pistola-2', 'Pistola')];
+  const calls: string[] = [];
+  const client = {
+    domain: 'loja.myshopify.com',
+    async graphql(query: string, variables: Record<string, any>) {
+      const name = /query (\w+)/.exec(query)![1];
+      calls.push(name);
+      if (name === 'DvflyProductById') return { product: catalog.find((p) => p.id === variables.id) ?? null };
+      if (name === 'DvflyProductByHandle') return { productByIdentifier: catalog.find((p) => p.handle === variables.handle) ?? null };
+      if (name === 'DvflyProductByTitle') {
+        const t = /title:"(.*)"/.exec(variables.query)![1].toLowerCase();
+        return { products: { nodes: catalog.filter((p) => p.title.toLowerCase().includes(t)) } };
+      }
+      throw new Error(name);
+    },
+  } as unknown as ShopifyClient;
+
+  it('takes the numeric id the admin shows, the gid, the handle and the exact title', async () => {
+    assert.equal((await findProduct(client, '1') as any).found.handle, 'maleta-viaje');
+    assert.equal((await findProduct(client, 'gid://shopify/Product/2') as any).found.handle, 'pistola-pintura');
+    assert.equal((await findProduct(client, 'maleta-viaje') as any).found.title, 'Mochila de viaje');
+    assert.equal((await findProduct(client, 'mochila de VIAJE') as any).found.handle, 'maleta-viaje');
+  });
+
+  it('an id that does not exist is missing — never a title search', async () => {
+    calls.length = 0;
+    assert.deepEqual(await findProduct(client, '999'), { missing: true });
+    assert.deepEqual(calls, ['DvflyProductById']);
+  });
+
+  it('two products with the same title are reported, not picked between', async () => {
+    const result = await findProduct(client, 'Pistola');
+    assert.ok('ambiguous' in result);
+    assert.equal((result as any).ambiguous.length, 2);
   });
 });

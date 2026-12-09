@@ -129,6 +129,59 @@ export async function releaseProducts(
   return { released, skipped };
 }
 
+/** What `findProduct` concluded: one product, none, or several sharing the name. */
+export type ProductLookup =
+  | { found: ProductSummary }
+  | { missing: true }
+  | { ambiguous: ProductSummary[] };
+
+/**
+ * One product from what a script knows about it: the numeric id the admin
+ * shows in its URL, the `gid://shopify/Product/…` the API uses, the handle
+ * (`/products/<handle>`), or the exact title.
+ *
+ * Id first (unambiguous), then handle (unique per store), and the title only
+ * as the last resort, matched whole and without regard to case — two products
+ * with the same title are reported, never picked between. A draft or archived
+ * product is found too: an integration may build the page before the product
+ * goes live.
+ */
+export async function findProduct(client: ShopifyClient, ref: string): Promise<ProductLookup> {
+  const wanted = ref.trim();
+  if (!wanted) return { missing: true };
+  const gid = /^\d+$/.test(wanted)
+    ? `gid://shopify/Product/${wanted}`
+    : /^gid:\/\/shopify\/Product\/\d+$/.test(wanted)
+      ? wanted
+      : null;
+  if (gid) {
+    const data = await client.graphql<{ product: ProductNode | null }>(
+      `query DvflyProductById($id: ID!) { product(id: $id) { ${PRODUCT_FIELDS} } }`,
+      { id: gid },
+    );
+    return data.product ? { found: toSummary(data.product) } : { missing: true };
+  }
+  // A handle is lowercase letters, digits and hyphens; anything else can only be a title.
+  if (/^[a-z0-9][a-z0-9-]*$/.test(wanted)) {
+    const data = await client.graphql<{ productByIdentifier: ProductNode | null }>(
+      `query DvflyProductByHandle($handle: String!) {
+         productByIdentifier(identifier: { handle: $handle }) { ${PRODUCT_FIELDS} }
+       }`,
+      { handle: wanted },
+    );
+    if (data.productByIdentifier) return { found: toSummary(data.productByIdentifier) };
+  }
+  const q = wanted.replace(/["\\]/g, ' ').replace(/\s+/g, ' ').trim();
+  const data = await client.graphql<{ products: { nodes: ProductNode[] } }>(
+    `query DvflyProductByTitle($query: String!) { products(first: 20, query: $query) { nodes { ${PRODUCT_FIELDS} } } }`,
+    { query: `title:"${q}"` },
+  );
+  const same = data.products.nodes.filter((n) => n.title.trim().toLowerCase() === wanted.toLowerCase());
+  if (same.length === 1) return { found: toSummary(same[0]) };
+  if (same.length > 1) return { ambiguous: same.map(toSummary) };
+  return { missing: true };
+}
+
 /** The product's handle (the `/products/<handle>` of its URL); undefined when it no longer exists. */
 export async function productHandle(client: ShopifyClient, id: string): Promise<string | undefined> {
   const data = await client.graphql<{ product: { handle: string } | null }>(

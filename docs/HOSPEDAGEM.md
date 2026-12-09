@@ -149,6 +149,7 @@ quem está ouvindo na porta, **se o app e o Caddy combinam de porta**, quem ocup
 |---|---|
 | O instalador parou com erro vermelho | leia a última linha — ela diz o que falta. Rode o instalador de novo depois de resolver |
 | Ligar, trocar ou desligar a senha de acesso | `powershell -ExecutionPolicy Bypass -File C:\dvfly\deploy\windows\senha.ps1` — escreve no `.env`, reinicia o app e confirma no `/healthz` |
+| Ligar a API de integração (criar páginas por script) ou trocar a chave dela | `powershell -ExecutionPolicy Bypass -File C:\dvfly\deploy\windows\chave-api.ps1` — gera a chave, grava no `.env`, reinicia, confere no `/healthz` e deixa a chave na área de transferência. Uso: `docs/API.md` |
 | Uma loja sua não consegue instalar o app (outra organização) | crie um app novo para ela no Dev Dashboard e rode `powershell -ExecutionPolicy Bypass -File C:\dvfly\deploy\windows\adicionar-app.ps1` — o mesmo servidor passa a atender os dois |
 | Girei a chave secreta de um app no Dev Dashboard | rode o mesmo `adicionar-app.ps1` com o Client ID **já configurado** e o secret novo: ele reconhece o app e troca só o segredo |
 | Quero saber por que o app morreu | `C:\dvfly\app\dvfly.log` — a tarefa grava tudo lá (zera sozinho acima de 5 MB) |

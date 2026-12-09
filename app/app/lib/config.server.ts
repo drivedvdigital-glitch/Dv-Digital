@@ -148,6 +148,15 @@ export const config = {
   accessKey: process.env.DVFLY_ACCESS_KEY?.trim() || null,
 
   /**
+   * Integration API key (`/api/v1`, docs/API.md): a script that holds it can
+   * create, fill and publish pages without opening the editor. Empty = the API
+   * does not answer at all. Generated with `npm run gerar-chave-api`; anything
+   * shorter than 32 characters is refused (`apiKeyProblem`) — this key
+   * publishes to production stores, a password-sized secret is not enough.
+   */
+  apiKey: process.env.DVFLY_API_KEY?.trim() || null,
+
+  /**
    * Every request must carry a Shopify ID token (the app opened from the
    * admin). `DVFLY_AUTH=off` switches that off for local development only —
    * opening the app straight from localhost, or driving it with Playwright.
